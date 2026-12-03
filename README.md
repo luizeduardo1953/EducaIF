@@ -22,17 +22,6 @@ As duas contas abaixo já estão prontas para testar o login:
 | Aluno | Luiz Eduardo Rodrigues do Nascimento | `aluno@educaif.local` | `aluno123` |
 | Instrutor | Ana Souza | `instrutor@educaif.local` | `instrutor123` |
 
-As contas estão em `src/data/demo-users.ts`. São dados fictícios de demonstração, com senhas públicas, e não representam um sistema de autenticação real.
-
-Você também pode cadastrar outro aluno ou instrutor pelos formulários. Esses cadastros, o acesso atual e as matrículas ficam apenas no **sessionStorage da aba**. Continuam disponíveis ao navegar ou atualizar a página, mas são descartados ao fechar a aba. Não há SQLite, cookies de autenticação, servidor de usuários ou persistência em disco pela aplicação. Para reiniciar a demonstração na mesma aba, use o console do navegador:
-
-```js
-sessionStorage.removeItem("educaif-demo");
-location.reload();
-```
-
-Use dados fictícios nos formulários. O contato apenas mostra uma confirmação de envio simulado: não salva mensagens nem envia e-mail.
-
 ## Páginas
 
 | Página | Endereço | Arquivo |
@@ -77,35 +66,3 @@ docs/                   # Relatório e orientações da entrega
 - Menu móvel, módulos expansíveis e telas responsivas.
 - Fonte Montserrat incluída no projeto, sem depender de Google Fonts durante o uso.
 - Rodapé com nome completo, data e hora de Brasília.
-
-Os instrutores e conteúdos são demonstrativos. Não há videoaulas, emissão de certificados, pagamentos ou editor de cursos.
-
-## Conferir e exportar
-
-```bash
-npm test
-npm run typecheck
-npm run build
-```
-
-O build gera a pasta **`out/`**, com HTML, CSS e JavaScript. Ela pode ser publicada em uma hospedagem de sites estáticos, sem servidor de banco de dados. Para testar essa pasta, execute `npx serve out` e abra o endereço informado. Para GitHub Pages em um subdiretório de repositório, configure o `basePath` correspondente antes de gerar o build.
-
-Para abrir a prévia no celular, conecte o computador e o celular ao mesmo Wi-Fi. Pare o servidor atual e execute:
-
-```bash
-npx next dev --hostname 0.0.0.0
-```
-
-No Windows, use `ipconfig` para encontrar o IPv4 do computador e abra no celular `http://IP-DO-COMPUTADOR:3000`.
-
-## Entrega acadêmica
-
-Os PDFs ficam em `output/pdf`: evidências das seis páginas no computador e celular e relatório de uma lauda. O arquivo `output/EducaIF-Codigo-Fonte.zip` contém o código e o histórico textual da construção com IA. A versão atual usa apenas demonstração local; o histórico preserva também etapas anteriores do desenvolvimento.
-
-Repositório de destino: [luizeduardo1953/EducaIF](https://github.com/luizeduardo1953/EducaIF).
-
-```bash
-git add .
-git commit -m "Simplifica EducaIF para demonstração local"
-git push -u origin main
-```
